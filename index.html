@@ -49,5 +49,35 @@
       &copy; 2026 Homers Academy
     </div>
   </div>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var code = p.get("code");
+      var err = p.get("error_description") || p.get("error");
+      if (!code && !err) return;
+      var card = document.querySelector(".card");
+      var box = document.createElement("div");
+      box.style.cssText = "margin-top:20px;padding:18px;border-radius:14px;border:2px solid " + (code ? "#10B981" : "#EF4444") + ";background:" + (code ? "#ECFDF5" : "#FEF2F2") + ";";
+      if (code) {
+        box.innerHTML = "<strong style='color:#0E4F47;display:block;margin-bottom:8px;'>Authorization Code (Copy &amp; paste into the secure card):</strong><textarea id='oauth-code-box' readonly style='width:100%;height:76px;padding:10px;border-radius:8px;border:1px solid #A7F3D0;font-family:monospace;font-size:13px;'></textarea><button id='copy-code-btn' style='margin-top:10px;padding:10px 18px;border:none;border-radius:10px;background:#0E4F47;color:#fff;font-weight:700;cursor:pointer;'>Copy Code</button>";
+        card.prepend(box);
+        document.getElementById("oauth-code-box").value = code;
+        document.getElementById("copy-code-btn").onclick = function () {
+          navigator.clipboard.writeText(code);
+          this.textContent = "Copied!";
+        };
+      } else {
+        var title = document.createElement("strong");
+        title.style.color = "#B91C1C";
+        title.textContent = "Authorization Error:";
+        var msg = document.createElement("div");
+        msg.style.cssText = "margin-top:6px;font-family:monospace;font-size:13px;";
+        msg.textContent = err;
+        box.appendChild(title);
+        box.appendChild(msg);
+        card.prepend(box);
+      }
+    })();
+  </script>
 </body>
 </html>
